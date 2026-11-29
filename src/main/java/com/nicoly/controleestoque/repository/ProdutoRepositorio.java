@@ -24,4 +24,28 @@ public class ProdutoRepositorio {
         produtos.add(novo);
         proximoCodigo++;
     }
+
+    public static synchronized Produto buscarPorCodigo(int codigo) {
+        for (Produto p : produtos) {
+            if (p.getCodigo() == codigo) {
+                return p;
+            }
+        }
+        return null;
+    }
+
+    public static synchronized boolean atualizar(int codigo, String nome, int quantidade, double preco) {
+        Produto p = buscarPorCodigo(codigo);
+        if (p == null) {
+            return false;
+        }
+        p.setNome(nome);
+        p.setQuantidade(quantidade);
+        p.setPreco(preco);
+        return true;
+    }
+
+    public static synchronized boolean remover(int codigo) {
+        return produtos.removeIf(p -> p.getCodigo() == codigo);
+    }
 }
