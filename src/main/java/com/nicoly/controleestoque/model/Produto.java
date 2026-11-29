@@ -1,4 +1,4 @@
-package controleestoque.model;
+package com.nicoly.controleestoque.model;
 
 public class Produto {
 
