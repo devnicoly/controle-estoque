@@ -7,6 +7,7 @@ import java.util.List;
 public class ProdutoRepositorio {
 
     private static final List<Produto> produtos = new ArrayList<>();
+    private static int proximoCodigo = 4;
 
     static {
         produtos.add(new Produto(1, "Teclado", 10, 89.90));
@@ -14,7 +15,13 @@ public class ProdutoRepositorio {
         produtos.add(new Produto(3, "Monitor", 5, 749.00));
     }
 
-    public static List<Produto> listar() {
+    public static synchronized List<Produto> listar() {
         return new ArrayList<>(produtos);
+    }
+
+    public static synchronized void adicionar(String nome, int quantidade, double preco) {
+        Produto novo = new Produto(proximoCodigo, nome, quantidade, preco);
+        produtos.add(novo);
+        proximoCodigo++;
     }
 }
