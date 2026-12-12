@@ -1,0 +1,266 @@
+/* Controle de Estoque - estilos compartilhados */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Nunito Sans", "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #26332D;
+    background-color: #F3F8F5;
+}
+
+/* Cabeçalho e estrutura */
+.topo {
+    background-color: #2F4A3F;
+    color: #FFFFFF;
+    padding: 16px 0;
+}
+
+.marca {
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+}
+
+.conteudo {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+main.conteudo {
+    padding-top: 32px;
+    padding-bottom: 48px;
+}
+
+.cartao {
+    background-color: #FFFFFF;
+    border: 1px solid #CFE0D6;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(47, 74, 63, 0.08);
+    padding: 28px;
+}
+
+.cartao-estreito {
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+h1 {
+    margin: 0 0 6px;
+    font-size: 26px;
+    line-height: 1.25;
+    color: #2F4A3F;
+}
+
+.subtitulo {
+    margin: 0 0 20px;
+    color: #5B6B62;
+}
+
+.barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.barra .botao {
+    margin-top: 4px;
+}
+
+/* Botões */
+.botao {
+    display: inline-block;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #FFFFFF;
+    background-color: #3F6B58;
+    border: 1.5px solid #3F6B58;
+    border-radius: 12px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.botao:hover {
+    background-color: #35594A;
+    transform: scale(1.05);
+    box-shadow: 0 6px 14px rgba(47, 74, 63, 0.18);
+}
+
+.botao:active {
+    transform: scale(0.98);
+}
+
+.botao:focus {
+    outline: 3px solid rgba(63, 107, 88, 0.35);
+    outline-offset: 2px;
+}
+
+.botao-secundario {
+    color: #3F6B58;
+    background-color: transparent;
+    border-color: #CFE0D6;
+}
+
+.botao-secundario:hover {
+    color: #2F4A3F;
+    background-color: #E4EFE8;
+}
+
+.botao-perigo {
+    color: #A63D40;
+    background-color: transparent;
+    border-color: #E8C4C5;
+}
+
+.botao-perigo:hover {
+    color: #A63D40;
+    background-color: #FBECEC;
+}
+
+.botao-pequeno {
+    padding: 6px 14px;
+    font-size: 14px;
+}
+
+/* Tabela */
+.tabela-caixa {
+    margin-top: 16px;
+    overflow-x: auto;
+    border: 1px solid #CFE0D6;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px 14px;
+    text-align: left;
+}
+
+th {
+    background-color: #E4EFE8;
+    color: #2F4A3F;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+td {
+    border-top: 1px solid #CFE0D6;
+}
+
+tr:hover td {
+    background-color: #F7FBF8;
+}
+
+.num {
+    text-align: right;
+}
+
+.acoes {
+    white-space: nowrap;
+    text-align: right;
+}
+
+.acoes form {
+    display: inline;
+}
+
+.vazio {
+    margin-top: 16px;
+    padding: 36px 16px;
+    text-align: center;
+    color: #5B6B62;
+    background-color: #E4EFE8;
+    border-radius: 12px;
+}
+
+/* Formulário */
+label {
+    display: block;
+    margin: 18px 0 6px;
+    font-weight: 600;
+    color: #2F4A3F;
+}
+
+.campo {
+    width: 100%;
+    padding: 11px 14px;
+    font-family: inherit;
+    font-size: 16px;
+    color: #26332D;
+    background-color: #FFFFFF;
+    border: 1.5px solid #CFE0D6;
+    border-radius: 12px;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.campo:hover {
+    border-color: #A9C4B5;
+}
+
+.campo:focus {
+    outline: none;
+    border-color: #3F6B58;
+    box-shadow: 0 0 0 4px rgba(63, 107, 88, 0.15);
+    transform: scale(1.02);
+}
+
+.botoes {
+    margin-top: 28px;
+}
+
+.botoes .botao {
+    margin-right: 12px;
+}
+
+.erro {
+    margin: 0 0 8px;
+    padding: 12px 16px;
+    font-weight: 600;
+    color: #A63D40;
+    background-color: #FBECEC;
+    border: 1px solid #EBC7C8;
+    border-radius: 12px;
+}
+
+/* Telas pequenas */
+@media (max-width: 600px) {
+    .cartao {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    th, td {
+        padding: 10px 8px;
+    }
+}
+
+/* Para quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    .botao, .campo {
+        transition: none;
+    }
+
+    .botao:hover, .campo:focus {
+        transform: none;
+    }
+}
