@@ -34,7 +34,7 @@
             </c:if>
 
             <label for="nome">Nome</label>
-            <input type="text" id="nome" name="nome" value="<c:out value='${nome}'/>" required>
+            <input type="text" id="nome" name="nome" maxlength="150" value="<c:out value='${nome}'/>" required>
 
             <label for="quantidade">Quantidade</label>
             <input type="number" id="quantidade" name="quantidade" min="0" step="1" value="<c:out value='${quantidade}'/>" required>

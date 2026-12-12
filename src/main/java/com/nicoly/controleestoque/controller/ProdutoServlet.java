@@ -14,6 +14,9 @@ import java.util.Locale;
 @WebServlet("/produtos")
 public class ProdutoServlet extends HttpServlet {
 
+    private static final int NOME_MAX = 150;
+    private static final double PRECO_MAX = 9999999999.99;
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -74,21 +77,28 @@ public class ProdutoServlet extends HttpServlet {
         String quantidadeTexto = request.getParameter("quantidade");
         String precoTexto = request.getParameter("preco");
 
+        String nomeLimpo = (nome == null) ? "" : nome.trim();
         String erro = null;
         int quantidade = 0;
         double preco = 0;
 
-        if (nome == null || nome.isBlank()) {
+        if (nomeLimpo.isEmpty()) {
             erro = "Informe o nome do produto.";
+        } else if (nomeLimpo.length() > NOME_MAX) {
+            erro = "O nome deve ter no máximo " + NOME_MAX + " caracteres.";
         } else {
             try {
                 quantidade = Integer.parseInt(quantidadeTexto.trim());
                 preco = Double.parseDouble(precoTexto.trim().replace(",", "."));
-                if (quantidade < 0 || preco < 0 || Double.isNaN(preco) || Double.isInfinite(preco)) {
+                if (quantidade < 0 || preco < 0 || Double.isNaN(preco)
+                        || Double.isInfinite(preco)) {
                     erro = "Quantidade e preço devem ser valores válidos e não negativos.";
+                } else if (preco > PRECO_MAX) {
+                    erro = "O preço máximo permitido é R$ 9.999.999.999,99.";
                 }
             } catch (NumberFormatException | NullPointerException e) {
-                erro = "A quantidade deve ser um número inteiro e o preço deve ser um número válido.";
+                erro = "A quantidade deve ser um número inteiro (até 2.147.483.647) "
+                        + "e o preço deve ser um número válido.";
             }
         }
 
@@ -103,9 +113,9 @@ public class ProdutoServlet extends HttpServlet {
         }
 
         if (edicao) {
-            ProdutoRepositorio.atualizar(codigo, nome.trim(), quantidade, preco);
+            ProdutoRepositorio.atualizar(codigo, nomeLimpo, quantidade, preco);
         } else {
-            ProdutoRepositorio.adicionar(nome.trim(), quantidade, preco);
+            ProdutoRepositorio.adicionar(nomeLimpo, quantidade, preco);
         }
         response.sendRedirect(request.getContextPath() + "/produtos");
     }
