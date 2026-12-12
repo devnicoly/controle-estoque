@@ -1,51 +1,91 @@
 package com.nicoly.controleestoque.repository;
 
 import com.nicoly.controleestoque.model.Produto;
+import com.nicoly.controleestoque.util.Conexao;
+import java.math.BigDecimal;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class ProdutoRepositorio {
 
-    private static final List<Produto> produtos = new ArrayList<>();
-    private static int proximoCodigo = 4;
-
-    static {
-        produtos.add(new Produto(1, "Teclado", 10, 89.90));
-        produtos.add(new Produto(2, "Mouse", 25, 39.90));
-        produtos.add(new Produto(3, "Monitor", 5, 749.00));
+    private static Produto criarProduto(ResultSet rs) throws SQLException {
+        return new Produto(
+                rs.getInt("codigo"),
+                rs.getString("nome"),
+                rs.getInt("quantidade"),
+                rs.getDouble("preco"));
     }
 
-    public static synchronized List<Produto> listar() {
-        return new ArrayList<>(produtos);
-    }
-
-    public static synchronized void adicionar(String nome, int quantidade, double preco) {
-        Produto novo = new Produto(proximoCodigo, nome, quantidade, preco);
-        produtos.add(novo);
-        proximoCodigo++;
-    }
-
-    public static synchronized Produto buscarPorCodigo(int codigo) {
-        for (Produto p : produtos) {
-            if (p.getCodigo() == codigo) {
-                return p;
+    public static List<Produto> listar() {
+        String sql = "SELECT codigo, nome, quantidade, preco FROM produtos ORDER BY codigo";
+        List<Produto> lista = new ArrayList<>();
+        try (Connection c = Conexao.abrir();
+             PreparedStatement ps = c.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                lista.add(criarProduto(rs));
             }
+        } catch (SQLException e) {
+            throw new IllegalStateException("Erro ao listar produtos.", e);
         }
-        return null;
+        return lista;
     }
 
-    public static synchronized boolean atualizar(int codigo, String nome, int quantidade, double preco) {
-        Produto p = buscarPorCodigo(codigo);
-        if (p == null) {
-            return false;
+    public static void adicionar(String nome, int quantidade, double preco) {
+        String sql = "INSERT INTO produtos (nome, quantidade, preco) VALUES (?, ?, ?)";
+        try (Connection c = Conexao.abrir();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, nome);
+            ps.setInt(2, quantidade);
+            ps.setBigDecimal(3, BigDecimal.valueOf(preco));
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new IllegalStateException("Erro ao adicionar produto.", e);
         }
-        p.setNome(nome);
-        p.setQuantidade(quantidade);
-        p.setPreco(preco);
-        return true;
     }
 
-    public static synchronized boolean remover(int codigo) {
-        return produtos.removeIf(p -> p.getCodigo() == codigo);
+    public static Produto buscarPorCodigo(int codigo) {
+        String sql = "SELECT codigo, nome, quantidade, preco FROM produtos WHERE codigo = ?";
+        try (Connection c = Conexao.abrir();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, codigo);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return criarProduto(rs);
+                }
+                return null;
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("Erro ao buscar produto.", e);
+        }
+    }
+
+    public static boolean atualizar(int codigo, String nome, int quantidade, double preco) {
+        String sql = "UPDATE produtos SET nome = ?, quantidade = ?, preco = ? WHERE codigo = ?";
+        try (Connection c = Conexao.abrir();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, nome);
+            ps.setInt(2, quantidade);
+            ps.setBigDecimal(3, BigDecimal.valueOf(preco));
+            ps.setInt(4, codigo);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            throw new IllegalStateException("Erro ao atualizar produto.", e);
+        }
+    }
+
+    public static boolean remover(int codigo) {
+        String sql = "DELETE FROM produtos WHERE codigo = ?";
+        try (Connection c = Conexao.abrir();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, codigo);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            throw new IllegalStateException("Erro ao remover produto.", e);
+        }
     }
 }
